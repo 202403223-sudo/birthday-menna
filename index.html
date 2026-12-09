@@ -1,0 +1,3012 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A birthday letter, a thousand little reasons, and a whole world made for Manona."
+    />
+    <meta name="theme-color" content="#fff0f5" />
+    <title>For Manona, With All My Love</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --wine: #35121f;
+        --wine-deep: #210b14;
+        --wine-light: #552337;
+        --rose: #d998a7;
+        --rose-light: #f0c3ca;
+        --gold: #d5b77c;
+        --paper: #f8f0e7;
+        --muted: #c9b3b2;
+        --serif: "Bodoni MT", "Didot", "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--wine-deep);
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 9% 12%, #a34a6424, transparent 34rem),
+          radial-gradient(ellipse at 94% 52%, #d5b77c10, transparent 35rem),
+          var(--wine);
+        color: var(--paper);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .opening {
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding: 28px;
+        background:
+          radial-gradient(ellipse at 50% 40%, #87385055, transparent 34rem),
+          var(--wine-deep);
+        transition: opacity 850ms ease, visibility 850ms ease;
+      }
+
+      .opening::before,
+      .opening::after {
+        position: absolute;
+        inset: 17px;
+        border: 1px solid #d5b77c70;
+        content: "";
+        pointer-events: none;
+      }
+
+      .opening::after {
+        inset: 24px;
+        border-color: #d5b77c2b;
+      }
+
+      .opening.is-hidden {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .opening-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        width: min(100%, 520px);
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 17px;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.3em;
+        line-height: 1.8;
+        text-transform: uppercase;
+      }
+
+      .opening-title {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(32px, 7vw, 48px);
+        font-weight: 400;
+        line-height: 1.15;
+      }
+
+      .opening-title span {
+        display: inline-block;
+        color: var(--rose-light);
+        animation: name-glow 3.2s ease-in-out infinite alternate;
+      }
+
+      .opening-note {
+        margin: 13px 0 0;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: 19px;
+        font-style: italic;
+      }
+
+      .envelope-button {
+        position: relative;
+        width: min(100%, 380px);
+        height: 205px;
+        margin: 30px auto 23px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        perspective: 900px;
+      }
+
+      .envelope {
+        position: absolute;
+        inset: 26px 0 0;
+        border: 1px solid var(--gold);
+        background:
+          linear-gradient(145deg, transparent 49.6%, #e0bd7d36 50%, transparent 50.5%),
+          linear-gradient(35deg, transparent 49.6%, #e0bd7d36 50%, transparent 50.5%),
+          #61263b;
+        box-shadow: 0 24px 70px #10050a70;
+      }
+
+      .envelope::before {
+        position: absolute;
+        top: -1px;
+        right: -1px;
+        left: -1px;
+        height: 56%;
+        border: 1px solid var(--gold);
+        background: linear-gradient(155deg, #78334a, #572137);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        content: "";
+        transform-origin: top;
+        transition: transform 650ms ease;
+      }
+
+      .envelope-seal {
+        position: absolute;
+        top: 52%;
+        left: 50%;
+        display: grid;
+        width: 43px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid #e8c79c;
+        border-radius: 50%;
+        background: #8c4157;
+        color: #ffe8d1;
+        font-size: 19px;
+        transform: translate(-50%, -50%);
+      }
+
+      .envelope-paper {
+        position: absolute;
+        right: 9%;
+        bottom: 8px;
+        left: 9%;
+        display: grid;
+        height: 145px;
+        place-items: center;
+        background: var(--paper);
+        color: var(--wine);
+        box-shadow: 0 6px 21px #10050a55;
+        transition: transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      }
+
+      .envelope-paper span {
+        font-family: var(--serif);
+        font-size: 28px;
+      }
+
+      .envelope-button:hover .envelope-paper,
+      .envelope-button:focus-visible .envelope-paper {
+        transform: translateY(-20px);
+      }
+
+      .envelope-button:focus-visible,
+      .button:focus-visible,
+      .edit-toggle:focus-visible,
+      .photo-picker:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 5px;
+      }
+
+      .opening-hint {
+        margin: 0;
+        color: #d9c7bd;
+        font-size: 9px;
+        letter-spacing: 0.23em;
+        text-transform: uppercase;
+      }
+
+      .topbar {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        right: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 25px clamp(22px, 6vw, 82px);
+      }
+
+      .brand {
+        color: var(--rose-light);
+        font-family: var(--serif);
+        font-size: 21px;
+        letter-spacing: 0.06em;
+      }
+
+      .topnav {
+        display: flex;
+        gap: clamp(14px, 3vw, 35px);
+        color: #ead9d4;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .topnav a {
+        transition: color 180ms ease;
+      }
+
+      .topnav a:hover {
+        color: var(--gold);
+      }
+
+      .edit-toggle {
+        position: fixed;
+        z-index: 12;
+        right: 20px;
+        bottom: 20px;
+        padding: 12px 17px;
+        border: 1px solid #d5b77c87;
+        background: #29101be8;
+        color: var(--paper);
+        cursor: pointer;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        backdrop-filter: blur(12px);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: min(850px, 100vh);
+        min-height: min(850px, 100svh);
+        align-content: center;
+        justify-items: center;
+        padding: 145px 24px 95px;
+        text-align: center;
+      }
+
+      .hero::before,
+      .hero::after {
+        position: absolute;
+        z-index: -1;
+        width: min(64vw, 610px);
+        aspect-ratio: 1;
+        border: 1px solid #e8d1ad15;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero::after {
+        width: min(48vw, 460px);
+      }
+
+      .hero-kicker {
+        margin: 0 0 22px;
+        color: var(--gold);
+        font-size: 10px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(47px, 10.4vw, 112px);
+        font-weight: 400;
+        letter-spacing: 0.015em;
+        line-height: 0.98;
+      }
+
+      .hero h1 span {
+        display: block;
+        padding: 0.05em 0.08em 0.13em;
+        color: var(--rose-light);
+        text-shadow: 0 0 45px #eaa5b34a;
+        animation: name-glow 3.2s ease-in-out infinite alternate;
+      }
+
+      .hero-subtitle {
+        max-width: 570px;
+        margin: 25px 0 0;
+        color: #e7d5d0;
+        font-family: var(--serif);
+        font-size: clamp(19px, 3vw, 25px);
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      .hero-decoration {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 37px;
+        color: var(--gold);
+        font-size: 14px;
+      }
+
+      .hero-decoration::before,
+      .hero-decoration::after {
+        width: 55px;
+        height: 1px;
+        background: #d5b77c66;
+        content: "";
+      }
+
+      .scroll-link {
+        position: absolute;
+        bottom: 32px;
+        color: #c9b3b2;
+        font-size: 9px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+      }
+
+      .section {
+        padding: clamp(82px, 11vw, 145px) 24px;
+      }
+
+      .section-inner {
+        width: min(100%, 1080px);
+        margin-inline: auto;
+      }
+
+      .section-heading {
+        max-width: 770px;
+        margin: 0 auto 55px;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(36px, 6vw, 65px);
+        font-weight: 400;
+        line-height: 1.12;
+      }
+
+      .section-heading h2 em {
+        color: var(--rose-light);
+        font-weight: 400;
+      }
+
+      .section-heading p {
+        margin: 17px 0 0;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: 18px;
+        font-style: italic;
+      }
+
+      .memories {
+        background: linear-gradient(180deg, #280e19a8, #35121f);
+      }
+
+      .memory-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .memory-card {
+        position: relative;
+        min-width: 0;
+        padding: 12px 12px 21px;
+        border: 1px solid #e5cda726;
+        background: #f8f0e70b;
+        transition: transform 260ms ease, border-color 260ms ease;
+      }
+
+      .memory-card:nth-child(2) {
+        transform: translateY(24px);
+      }
+
+      .memory-card:hover {
+        border-color: #e5cda766;
+        transform: translateY(-5px);
+      }
+
+      .memory-card:nth-child(2):hover {
+        transform: translateY(19px);
+      }
+
+      .photo-frame {
+        position: relative;
+        display: grid;
+        min-height: 300px;
+        overflow: hidden;
+        place-items: center;
+        background:
+          radial-gradient(ellipse at 50% 30%, #e5a5ad30, transparent 50%),
+          linear-gradient(145deg, #6b3044, #30121e);
+      }
+
+      .photo-frame::before {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #e2c48e4d;
+        content: "";
+        pointer-events: none;
+      }
+
+      .photo-frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .photo-placeholder {
+        max-width: 210px;
+        padding: 24px;
+        color: #f2d8d5;
+        font-family: var(--serif);
+        font-size: 23px;
+        font-style: italic;
+        line-height: 1.35;
+        text-align: center;
+      }
+
+      .photo-placeholder span {
+        display: block;
+        margin-bottom: 13px;
+        color: var(--gold);
+        font-size: 26px;
+        font-style: normal;
+      }
+
+      .memory-caption {
+        min-height: 43px;
+        margin: 17px 7px 0;
+        color: #f3e7df;
+        font-family: var(--serif);
+        font-size: 18px;
+        font-style: italic;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .photo-picker {
+        display: none;
+        width: 100%;
+        margin-top: 11px;
+        padding: 9px 10px;
+        border: 1px solid #d5b77c66;
+        background: transparent;
+        color: var(--paper);
+        cursor: pointer;
+        font-size: 9px;
+        letter-spacing: 0.13em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .edit-mode .photo-picker {
+        display: block;
+      }
+
+      [contenteditable="true"] {
+        border-radius: 3px;
+        outline: 1px dashed #d5b77c6b;
+        outline-offset: 4px;
+      }
+
+      .timeline {
+        position: relative;
+        width: min(100%, 760px);
+        margin: 0 auto;
+      }
+
+      .timeline::before {
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 18px;
+        width: 1px;
+        background: linear-gradient(transparent, #d5b77c80 8%, #d5b77c80 92%, transparent);
+        content: "";
+      }
+
+      .timeline-item {
+        position: relative;
+        padding: 0 0 42px 61px;
+      }
+
+      .timeline-item:last-child {
+        padding-bottom: 0;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        top: 4px;
+        left: 11px;
+        width: 15px;
+        aspect-ratio: 1;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        background: var(--wine);
+        box-shadow: 0 0 0 5px #d5b77c10;
+      }
+
+      .timeline-item h3 {
+        margin: 0 0 8px;
+        color: var(--rose-light);
+        font-family: var(--serif);
+        font-size: 25px;
+        font-weight: 400;
+      }
+
+      .timeline-item p {
+        max-width: 600px;
+        margin: 0;
+        color: #d9c7c4;
+        font-size: 14px;
+        line-height: 1.85;
+      }
+
+      .reasons {
+        background:
+          radial-gradient(ellipse at 50% 0%, #85395028, transparent 35rem),
+          #280e19a8;
+      }
+
+      .reason-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .reason {
+        min-height: 112px;
+        padding: 23px 20px;
+        border: 1px solid #e5cda726;
+        background: #f8f0e708;
+        color: #f0e2dc;
+        font-family: var(--serif);
+        font-size: 18px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .reason::before {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--gold);
+        content: "✦";
+        font-size: 12px;
+      }
+
+      .letter-section {
+        padding-block: clamp(82px, 12vw, 155px);
+      }
+
+      .letter {
+        position: relative;
+        width: min(100%, 760px);
+        margin: 0 auto;
+        padding: clamp(30px, 7vw, 68px);
+        border: 1px solid #d5b77c54;
+        background:
+          linear-gradient(135deg, #f8f0e70a, transparent 45%),
+          #250d185c;
+      }
+
+      .letter::before,
+      .letter::after {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        border-color: var(--gold);
+        border-style: solid;
+        content: "";
+        opacity: 0.75;
+      }
+
+      .letter::before {
+        top: 12px;
+        left: 12px;
+        border-width: 1px 0 0 1px;
+      }
+
+      .letter::after {
+        right: 12px;
+        bottom: 12px;
+        border-width: 0 1px 1px 0;
+      }
+
+      .letter-salutation {
+        margin: 0 0 24px;
+        color: var(--rose-light);
+        font-family: var(--serif);
+        font-size: 31px;
+        font-style: italic;
+      }
+
+      .letter-body {
+        color: #e2d2ce;
+        font-family: var(--serif);
+        font-size: clamp(17px, 2.4vw, 20px);
+        line-height: 1.95;
+      }
+
+      .letter-body p {
+        margin: 0 0 18px;
+      }
+
+      .letter-signoff {
+        margin: 30px 0 0;
+        color: var(--rose-light);
+        font-family: var(--serif);
+        font-size: 23px;
+        font-style: italic;
+      }
+
+      .final-surprise {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(95px, 14vw, 175px) 24px;
+        background:
+          radial-gradient(ellipse at 50% 45%, #a247613a, transparent 35rem),
+          var(--wine-deep);
+        text-align: center;
+      }
+
+      .final-surprise::before,
+      .final-surprise::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(65vw, 600px);
+        aspect-ratio: 1;
+        border: 1px solid #e8d1ad14;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+      }
+
+      .final-surprise::after {
+        width: min(49vw, 450px);
+      }
+
+      .final-content {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 800px);
+        margin: 0 auto;
+      }
+
+      .final-surprise h2 {
+        margin: 0 auto;
+        color: var(--rose-light);
+        font-family: var(--serif);
+        font-size: clamp(35px, 7vw, 69px);
+        font-weight: 400;
+        line-height: 1.2;
+      }
+
+      .final-copy {
+        margin: 34px auto 0;
+        color: #e6d6d1;
+        font-family: var(--serif);
+        font-size: clamp(17px, 2.5vw, 21px);
+        line-height: 1.9;
+      }
+
+      .final-copy p {
+        margin: 0 0 12px;
+      }
+
+      .final-copy p:last-child {
+        margin-top: 23px;
+      }
+
+      .arabic {
+        display: inline-block;
+        color: var(--rose-light);
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        font-size: clamp(24px, 4vw, 34px);
+        font-weight: 600;
+        line-height: 1.7;
+      }
+
+      .footer {
+        padding: 23px;
+        color: #bca3a2;
+        font-size: 9px;
+        letter-spacing: 0.19em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .toast {
+        position: fixed;
+        z-index: 30;
+        bottom: 79px;
+        left: 50%;
+        max-width: calc(100vw - 32px);
+        padding: 12px 17px;
+        border: 1px solid #d5b77c80;
+        background: #210b14ed;
+        color: var(--paper);
+        font-size: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 8px);
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @keyframes name-glow {
+        from {
+          text-shadow: 0 0 14px #eaa5b320;
+        }
+        to {
+          text-shadow: 0 0 38px #eaa5b370;
+        }
+      }
+
+      @media (max-width: 740px) {
+        .topbar {
+          padding: 21px 22px;
+        }
+
+        .topnav {
+          gap: 14px;
+          font-size: 8px;
+        }
+
+        .memory-grid {
+          grid-template-columns: 1fr;
+          width: min(100%, 430px);
+          margin-inline: auto;
+          gap: 18px;
+        }
+
+        .memory-card:nth-child(2),
+        .memory-card:nth-child(2):hover {
+          transform: none;
+        }
+
+        .photo-frame {
+          min-height: 340px;
+        }
+
+        .reason-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 430px) {
+        .topnav {
+          gap: 10px;
+        }
+
+        .topnav a:last-child {
+          display: none;
+        }
+
+        .brand {
+          font-size: 18px;
+        }
+
+        .hero {
+          min-height: 750px;
+          min-height: 92svh;
+        }
+
+        .photo-frame {
+          min-height: 290px;
+        }
+
+        .reason-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      :root {
+        color-scheme: light;
+        --wine: #d86b91;
+        --wine-deep: #fff0f5;
+        --wine-light: #e8a1b5;
+        --rose: #e8a1b5;
+        --rose-light: #d86b91;
+        --gold: #c99576;
+        --paper: #ffffff;
+        --muted: #8e6877;
+        --serif: "Bodoni MT", "Didot", "Times New Roman", serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        --handwritten: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+        --pink-shadow: 0 22px 65px #d86b9120;
+      }
+
+      html {
+        background: #fff;
+      }
+
+      body {
+        background:
+          radial-gradient(ellipse at 9% 12%, #fad1e14f, transparent 31rem),
+          radial-gradient(ellipse at 91% 60%, #f8e8dc45, transparent 35rem),
+          #fff;
+        color: #543c48;
+      }
+
+      .opening {
+        background:
+          radial-gradient(ellipse at 50% 34%, #fad1e176, transparent 32rem),
+          #fff;
+        color: #543c48;
+      }
+
+      .opening::before,
+      .opening::after {
+        border-color: #e8a1b56b;
+      }
+
+      .opening::after {
+        border-color: #e8a1b536;
+      }
+
+      .eyebrow,
+      .hero-kicker {
+        color: #c27b91;
+      }
+
+      .opening-title span,
+      .hero h1,
+      .hero h1 span,
+      .section-heading h2 em,
+      .final-surprise h2 {
+        background: linear-gradient(115deg, #d86b91 8%, #e8a1b5 48%, #c85f85 92%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .opening-note,
+      .opening-hint {
+        color: #8e6877;
+      }
+
+      .envelope {
+        border-color: #e8a1b5;
+        background:
+          linear-gradient(145deg, transparent 49.6%, #fff8f8 50%, transparent 50.5%),
+          linear-gradient(35deg, transparent 49.6%, #fff8f8 50%, transparent 50.5%),
+          #e8a1b5;
+        box-shadow: 0 24px 70px #d86b912b;
+      }
+
+      .envelope::before {
+        border-color: #e8a1b5;
+        background: linear-gradient(155deg, #f8d9e3, #e8a1b5);
+      }
+
+      .envelope-seal {
+        border-color: #fff;
+        background: #d86b91;
+        color: #fff;
+      }
+
+      .envelope-paper {
+        background: #fff;
+        color: #d86b91;
+        box-shadow: 0 6px 21px #d86b9125;
+      }
+
+      .envelope-button:focus-visible,
+      .edit-toggle:focus-visible,
+      .photo-picker:focus-visible {
+        outline-color: #d86b91;
+      }
+
+      .topbar {
+        z-index: 4;
+        padding-block: 22px;
+      }
+
+      .brand {
+        color: #d86b91;
+      }
+
+      .topnav {
+        color: #765866;
+      }
+
+      .topnav a:hover {
+        color: #d86b91;
+      }
+
+      .edit-toggle {
+        z-index: 16;
+        right: auto;
+        bottom: 22px;
+        left: 22px;
+        padding: 12px 17px;
+        border: 1px solid #e8a1b59c;
+        border-radius: 999px;
+        background: #fffefcf0;
+        box-shadow: 0 8px 26px #d86b9120;
+        color: #9c536c;
+        backdrop-filter: blur(12px);
+      }
+
+      main {
+        z-index: 1;
+      }
+
+      .hero {
+        min-height: min(840px, 100vh);
+        min-height: min(840px, 100svh);
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
+        align-items: center;
+        justify-items: stretch;
+        gap: clamp(35px, 7vw, 95px);
+        padding: 135px clamp(28px, 8vw, 120px) 90px;
+        text-align: left;
+      }
+
+      .hero::before {
+        z-index: 0;
+        top: 8%;
+        right: 4%;
+        width: min(55vw, 600px);
+        border: 0;
+        background: radial-gradient(circle, #fad1e14f, transparent 70%);
+        filter: blur(8px);
+      }
+
+      .hero::after {
+        z-index: 0;
+        top: 12%;
+        right: 9%;
+        width: min(43vw, 465px);
+        border-color: #e8a1b51c;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: min(100%, 1190px);
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
+        align-items: center;
+        gap: clamp(35px, 7vw, 95px);
+        margin-inline: auto;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-kicker {
+        margin-bottom: 23px;
+        letter-spacing: 0.27em;
+      }
+
+      .hero h1 {
+        max-width: 700px;
+        font-size: clamp(54px, 7.3vw, 100px);
+        letter-spacing: 0.005em;
+        line-height: 0.98;
+      }
+
+      .hero h1 span {
+        margin-top: 7px;
+        animation: name-glow 3.2s ease-in-out infinite alternate;
+      }
+
+      .hero-subtitle {
+        max-width: 485px;
+        margin-top: 23px;
+        color: #735665;
+        font-size: clamp(19px, 2.2vw, 25px);
+      }
+
+      .hero-decoration {
+        justify-content: flex-start;
+        margin-top: 25px;
+        color: #d86b91;
+        animation: heart-beat 2.4s ease-in-out infinite;
+      }
+
+      .hero-decoration::before,
+      .hero-decoration::after {
+        width: 42px;
+        background: #e8a1b580;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+        margin-top: 30px;
+      }
+
+      .hero-link {
+        display: inline-flex;
+        min-height: 47px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 22px;
+        border: 1px solid #d86b91;
+        border-radius: 999px;
+        background: #d86b91;
+        box-shadow: 0 10px 24px #d86b9130;
+        color: white;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .hero-link:hover {
+        box-shadow: 0 14px 28px #d86b9140;
+        transform: translateY(-2px);
+      }
+
+      .scroll-link {
+        position: static;
+        color: #926b7c;
+        font-size: 9px;
+      }
+
+      .hero-visual {
+        position: relative;
+        display: grid;
+        min-height: 465px;
+        place-items: center;
+        perspective: 1000px;
+      }
+
+      .hero-polaroid {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 395px);
+        margin: 0;
+        padding: 15px 15px 25px;
+        background: #fff;
+        box-shadow: 0 28px 75px #d86b9133, 0 3px 12px #a9587720;
+        transform: rotate(3deg);
+        transition: transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+        animation: photo-arrive 900ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      .hero-polaroid:hover {
+        transform: rotate(0) translateY(-5px);
+      }
+
+      .hero-photo-stage {
+        position: relative;
+        display: grid;
+        aspect-ratio: 0.9;
+        overflow: hidden;
+        place-items: center;
+        background:
+          radial-gradient(circle at 50% 34%, #fff 0 2%, transparent 2.5%),
+          radial-gradient(ellipse at 50% 45%, #f7d8e1 0 22%, transparent 23%),
+          linear-gradient(145deg, #fff4f7, #f8e8dc);
+      }
+
+      .hero-photo-stage::before {
+        position: absolute;
+        inset: 12px;
+        border: 1px solid #ffffffbd;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero-photo-stage img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #fffafb;
+        opacity: 1;
+        transition: opacity 400ms ease, transform 700ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      }
+
+      .hero-photo-stage img[hidden] {
+        display: none;
+      }
+
+      .hero-photo-stage img:not([hidden]) {
+        animation: photo-arrive 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+        cursor: zoom-in;
+      }
+
+      .hero-photo-placeholder {
+        max-width: 240px;
+        padding: 22px;
+        color: #946c7b;
+        font-family: var(--serif);
+        font-size: 22px;
+        font-style: italic;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .hero-photo-placeholder span {
+        display: block;
+        margin-bottom: 12px;
+        color: #d86b91;
+        font-size: 31px;
+      }
+
+      .hero-polaroid figcaption {
+        padding: 17px 7px 0;
+        color: #986a7b;
+        font-family: var(--handwritten);
+        font-size: 17px;
+        text-align: center;
+      }
+
+      .hero-polaroid figcaption[contenteditable="true"] {
+        outline-color: #d86b916b;
+      }
+
+      .hero-photo-picker {
+        display: none;
+        margin: 14px auto 0;
+        color: #b95d7e;
+        cursor: pointer;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .edit-mode .hero-photo-picker {
+        display: block;
+      }
+
+      .ribbon {
+        position: absolute;
+        z-index: 2;
+        width: 96px;
+        height: 28px;
+        border: 1px solid #ffffffa6;
+        background: linear-gradient(90deg, #e8a1b5e8, #f5c8d4e8 50%, #e8a1b5e8);
+        box-shadow: 0 8px 20px #d86b9125;
+        clip-path: polygon(0 0, 100% 0, 91% 50%, 100% 100%, 0 100%, 9% 50%);
+      }
+
+      .ribbon-one {
+        top: 11%;
+        right: -2%;
+        transform: rotate(28deg);
+      }
+
+      .ribbon-two {
+        bottom: 13%;
+        left: -9%;
+        transform: rotate(-24deg);
+      }
+
+      .hero-heart {
+        position: absolute;
+        z-index: 2;
+        color: #d86b91;
+        filter: drop-shadow(0 5px 12px #d86b9138);
+        animation: float-heart 4.5s ease-in-out infinite;
+      }
+
+      .hero-heart-one {
+        top: 12%;
+        left: 9%;
+        font-size: 23px;
+      }
+
+      .hero-heart-two {
+        right: 2%;
+        bottom: 19%;
+        color: #e8a1b5;
+        font-size: 31px;
+        animation-delay: -1.7s;
+      }
+
+      .hero-sparkle {
+        position: absolute;
+        z-index: 2;
+        color: #d5aa77;
+        font-size: 18px;
+        animation: sparkle 2.6s ease-in-out infinite;
+      }
+
+      .hero-sparkle-one {
+        top: 28%;
+        right: -2%;
+      }
+
+      .hero-sparkle-two {
+        bottom: 24%;
+        left: 2%;
+        animation-delay: -1.2s;
+      }
+
+      .section {
+        position: relative;
+        padding: clamp(80px, 10vw, 130px) 24px;
+      }
+
+      .section-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .section-heading {
+        margin-bottom: 50px;
+      }
+
+      .section-heading .eyebrow {
+        margin-bottom: 14px;
+      }
+
+      .section-heading h2 {
+        color: #5d4050;
+        font-size: clamp(36px, 5.2vw, 60px);
+      }
+
+      .section-heading p {
+        color: #987b88;
+      }
+
+      .memories {
+        background: #fffafb;
+      }
+
+      .project-gallery {
+        margin: 0 auto 72px;
+      }
+
+      .gallery-kicker {
+        margin: 0 0 18px;
+        color: #a76b82;
+        font-family: var(--handwritten);
+        font-size: 19px;
+        text-align: center;
+      }
+
+      .gallery-viewer {
+        position: relative;
+        width: min(100%, 900px);
+        margin: 0 auto;
+        padding: 14px;
+        border: 1px solid #f1dce4;
+        border-radius: 26px;
+        background: #fff;
+        box-shadow: 0 22px 65px #d86b9118;
+      }
+
+      .gallery-stage {
+        position: relative;
+        display: grid;
+        aspect-ratio: 1.65;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+        place-items: center;
+        border-radius: 17px;
+        background: linear-gradient(145deg, #fff0f5, #f8e8dc);
+      }
+
+      .gallery-featured {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: zoom-in;
+        object-fit: contain;
+        background: #fffafb;
+        opacity: 0;
+        transition: opacity 450ms ease;
+      }
+
+      .gallery-featured.is-visible {
+        opacity: 1;
+      }
+
+      .gallery-featured[hidden] {
+        display: none;
+      }
+
+      .gallery-empty {
+        max-width: 430px;
+        margin: 0;
+        padding: 30px;
+        color: #956d7d;
+        font-family: var(--serif);
+        font-size: clamp(18px, 3vw, 25px);
+        font-style: italic;
+        line-height: 1.55;
+        text-align: center;
+      }
+
+      .gallery-empty[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 600px) {
+        .gallery-stage {
+          aspect-ratio: 1.3;
+        }
+      }
+
+      .gallery-nav,
+      .lightbox-nav {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        display: grid;
+        width: 44px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid #f1dce4;
+        border-radius: 50%;
+        background: #ffffffed;
+        box-shadow: 0 5px 18px #3a17221c;
+        color: #b95d7e;
+        cursor: pointer;
+        font-size: 22px;
+        line-height: 1;
+        transform: translateY(-50%);
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .gallery-nav:hover,
+      .lightbox-nav:hover {
+        background: #fff0f5;
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      .gallery-nav[hidden],
+      .lightbox-nav[hidden] {
+        display: none;
+      }
+
+      .gallery-nav-previous {
+        left: 26px;
+      }
+
+      .gallery-nav-next {
+        right: 26px;
+      }
+
+      .gallery-caption {
+        min-height: 26px;
+        margin: 14px 0 4px;
+        color: #8d6576;
+        font-family: var(--handwritten);
+        font-size: 17px;
+        text-align: center;
+      }
+
+      .gallery-controls {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin: 15px auto 0;
+        color: #9c7181;
+        font-size: 12px;
+      }
+
+      .gallery-slideshow {
+        padding: 9px 16px;
+        border: 1px solid #f0c5d2;
+        border-radius: 999px;
+        background: #fff8fa;
+        color: #a55370;
+        cursor: pointer;
+        font: inherit;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .gallery-slideshow:hover {
+        background: #fff0f5;
+        transform: translateY(-1px);
+      }
+
+      .gallery-slideshow[hidden] {
+        display: none;
+      }
+
+      .gallery-thumbnails {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .gallery-thumb {
+        min-width: 0;
+        padding: 9px 9px 13px;
+        border: 1px solid #f4e3e8;
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: 0 14px 36px #d86b9112;
+        color: #8d6576;
+        cursor: pointer;
+        font: inherit;
+        text-align: center;
+        transition: box-shadow 250ms ease, transform 250ms ease;
+      }
+
+      .gallery-thumb:hover,
+      .gallery-thumb:focus-visible {
+        box-shadow: 0 20px 42px #d86b9125;
+        outline: none;
+        transform: translateY(-5px);
+      }
+
+      .gallery-thumb img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.15;
+        border-radius: 10px;
+        object-fit: contain;
+        background: #fff0f5;
+        transition: transform 450ms ease;
+      }
+
+      .gallery-thumb span {
+        display: block;
+        overflow: hidden;
+        margin-top: 10px;
+        font-family: var(--handwritten);
+        font-size: 15px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .gallery-thumb.is-unavailable {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      .gallery-thumb.is-unavailable img {
+        display: none;
+      }
+
+      .lightbox-nav {
+        z-index: 3;
+        width: 50px;
+        color: #a55370;
+      }
+
+      .lightbox-nav-previous {
+        left: 24px;
+      }
+
+      .lightbox-nav-next {
+        right: 24px;
+      }
+
+      .lightbox-caption {
+        position: absolute;
+        right: 72px;
+        bottom: 22px;
+        left: 72px;
+        margin: 0;
+        color: white;
+        font-family: var(--handwritten);
+        font-size: 18px;
+        text-align: center;
+        text-shadow: 0 2px 10px #25141c99;
+      }
+
+      .memory-grid {
+        gap: 30px;
+        align-items: start;
+      }
+
+      .story-photo-grid {
+        display: grid;
+        width: min(100%, 750px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+        align-items: start;
+        margin: 60px auto 0;
+      }
+
+      .story-photo-card {
+        margin: 0;
+      }
+
+      body:not(.edit-mode) .memory-grid:not(.has-user-photos) {
+        display: none;
+      }
+
+      body:not(.edit-mode) .memory-grid.has-user-photos .memory-card:not(.has-user-photo) {
+        display: none;
+      }
+
+      .letter-photo-card {
+        width: min(100%, 320px);
+        margin: 42px auto 0;
+        transform: rotate(-1.4deg);
+      }
+
+      @media (max-width: 740px) {
+        .story-photo-grid {
+          grid-template-columns: 1fr;
+          width: min(100%, 430px);
+          gap: 22px;
+        }
+
+        .story-photo-card:nth-child(2) {
+          transform: none;
+        }
+
+        .letter-photo-card {
+          margin-top: 32px;
+        }
+      }
+
+      .memory-card {
+        padding: 13px 13px 20px;
+        border: 1px solid #f4e3e8;
+        background: #fff;
+        box-shadow: 0 18px 48px #d86b9114;
+        transition: transform 350ms ease, box-shadow 350ms ease;
+      }
+
+      .memory-card:nth-child(1) {
+        transform: rotate(-2.2deg);
+      }
+
+      .memory-card:nth-child(2) {
+        transform: translateY(17px) rotate(1.7deg);
+      }
+
+      .memory-card:nth-child(3) {
+        transform: rotate(-1deg);
+      }
+
+      .memory-card:hover,
+      .memory-card:nth-child(2):hover {
+        box-shadow: 0 28px 58px #d86b9126;
+        transform: translateY(-7px) rotate(0);
+      }
+
+      .photo-frame {
+        aspect-ratio: 0.9;
+        min-height: 0;
+        background:
+          radial-gradient(ellipse at 50% 28%, #fff 0 6%, transparent 6.5%),
+          linear-gradient(145deg, #fff2f6, #f8e8dc);
+      }
+
+      .photo-frame::before {
+        inset: 10px;
+        border-color: #ffffffc9;
+      }
+
+      .photo-frame img {
+        object-fit: contain;
+        cursor: zoom-in;
+        transition: transform 600ms ease;
+      }
+
+      .photo-frame img:not([hidden]) {
+        animation: photo-arrive 850ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      .photo-placeholder {
+        padding: 24px;
+        color: #9b7282;
+        font-size: 21px;
+      }
+
+      .photo-placeholder span {
+        color: #d86b91;
+      }
+
+      .memory-caption {
+        margin-top: 17px;
+        color: #8d6576;
+        font-family: var(--handwritten);
+        font-size: 15px;
+      }
+
+      .photo-picker {
+        border-color: #f0c5d2;
+        border-radius: 999px;
+        background: #fff8fa;
+        color: #a55370;
+      }
+
+      .photo-picker:hover,
+      .hero-photo-picker:hover {
+        color: #d86b91;
+      }
+
+      [contenteditable="true"] {
+        outline-color: #d86b916b;
+      }
+
+      #story {
+        background: #fff;
+      }
+
+      .timeline::before {
+        background: linear-gradient(transparent, #e8a1b580 8%, #e8a1b580 92%, transparent);
+      }
+
+      .timeline-dot {
+        border-color: #d86b91;
+        background: #fff;
+        box-shadow: 0 0 0 5px #fad1e166;
+      }
+
+      .timeline-item h3 {
+        color: #bf6481;
+      }
+
+      .timeline-item p {
+        color: #846c78;
+      }
+
+      .reasons {
+        background:
+          radial-gradient(ellipse at 50% 0%, #fad1e152, transparent 34rem),
+          #fff5f8;
+      }
+
+      .reason {
+        min-height: 125px;
+        border: 1px solid #f2dce4;
+        border-radius: 3px 22px 3px 22px;
+        background: #ffffffd9;
+        box-shadow: 0 12px 36px #d86b9110;
+        color: #725564;
+        transition: transform 250ms ease, box-shadow 250ms ease;
+      }
+
+      .reason:hover {
+        box-shadow: 0 18px 38px #d86b9120;
+        transform: translateY(-4px);
+      }
+
+      .reason::before {
+        color: #d86b91;
+      }
+
+      .letter-section {
+        background: #fff;
+      }
+
+      .letter {
+        border: 1px solid #f0d7e0;
+        background:
+          linear-gradient(135deg, #fffafb, #fff 55%, #fff7f9);
+        box-shadow: 0 24px 75px #d86b9118;
+      }
+
+      .letter::before,
+      .letter::after {
+        border-color: #e8a1b5;
+      }
+
+      .letter-salutation,
+      .letter-signoff {
+        color: #c35f80;
+      }
+
+      .letter-body {
+        color: #705866;
+      }
+
+      .final-surprise {
+        background:
+          radial-gradient(ellipse at 50% 48%, #fad1e170, transparent 34rem),
+          linear-gradient(135deg, #fff7f9, #fff 55%, #fff7f0);
+      }
+
+      .final-surprise::before,
+      .final-surprise::after {
+        border-color: #e8a1b527;
+      }
+
+      .final-copy {
+        color: #705866;
+      }
+
+      .arabic {
+        color: #d86b91;
+      }
+
+      .footer {
+        background: #fff;
+        color: #ae7f90;
+      }
+
+      .toast {
+        z-index: 40;
+        border-color: #e8a1b5;
+        border-radius: 999px;
+        background: #fffdfcf2;
+        box-shadow: 0 12px 40px #d86b9126;
+        color: #795365;
+        backdrop-filter: blur(12px);
+      }
+
+      .ambient-decorations {
+        position: fixed;
+        z-index: 0;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .ambient-orb {
+        position: absolute;
+        width: 220px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fad1e12e;
+        filter: blur(38px);
+      }
+
+      .ambient-orb-one {
+        top: 15%;
+        left: -100px;
+      }
+
+      .ambient-orb-two {
+        top: 62%;
+        right: -130px;
+        background: #f8e8dc40;
+      }
+
+      .ambient-heart {
+        position: absolute;
+        color: #e8a1b54a;
+        animation: float-heart 8s ease-in-out infinite;
+      }
+
+      .ambient-heart-one {
+        top: 17%;
+        right: 10%;
+        font-size: 17px;
+      }
+
+      .ambient-heart-two {
+        top: 66%;
+        left: 8%;
+        font-size: 13px;
+        animation-delay: -4s;
+      }
+
+      .ambient-heart-three {
+        top: 88%;
+        right: 17%;
+        font-size: 21px;
+        animation-delay: -2s;
+      }
+
+      .hero::marker {
+        content: "";
+      }
+
+      .memories::after,
+      .final-surprise::after {
+        color: #e8a1b525;
+        font-family: var(--serif);
+        font-size: 74px;
+        line-height: 1;
+        content: "✿";
+        pointer-events: none;
+      }
+
+      .memories::after {
+        position: absolute;
+        top: 35px;
+        right: 5%;
+      }
+
+      .final-surprise::after {
+        top: 23px;
+        right: 4%;
+        left: auto;
+        width: auto;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        transform: none;
+      }
+
+      .music-player {
+        position: fixed;
+        z-index: 18;
+        right: 20px;
+        bottom: 18px;
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        gap: 13px;
+        padding: 10px 13px 10px 14px;
+        border: 1px solid #efd6df;
+        border-radius: 999px;
+        background: #ffffffed;
+        box-shadow: 0 12px 36px #d86b9123;
+        color: #704b5d;
+        backdrop-filter: blur(16px);
+      }
+
+      .music-main {
+        display: flex;
+        min-width: 0;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .music-copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .music-bars {
+        display: flex;
+        height: 23px;
+        align-items: center;
+        gap: 3px;
+        color: #d86b91;
+      }
+
+      .music-bars span {
+        display: block;
+        width: 3px;
+        height: 7px;
+        border-radius: 3px;
+        background: currentColor;
+        transform-origin: center;
+      }
+
+      .music-player.is-playing .music-bars span {
+        animation: music-wave 700ms ease-in-out infinite alternate;
+      }
+
+      .music-player.is-playing .music-bars span:nth-child(2) {
+        animation-delay: -330ms;
+      }
+
+      .music-player.is-playing .music-bars span:nth-child(3) {
+        animation-delay: -520ms;
+      }
+
+      .music-player.is-playing .music-bars span:nth-child(4) {
+        animation-delay: -160ms;
+      }
+
+      .music-title {
+        max-width: 190px;
+        overflow: hidden;
+        color: #775767;
+        font-family: var(--serif);
+        font-size: 14px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .music-status {
+        max-width: 190px;
+        overflow: hidden;
+        color: #a17d8c;
+        font-size: 9px;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .music-controls {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .music-control {
+        display: grid;
+        width: 35px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid #f0d6df;
+        border-radius: 50%;
+        background: #fff8fa;
+        color: #c35f80;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .music-control:hover {
+        background: #fff0f5;
+        transform: scale(1.06);
+      }
+
+      .music-control:focus-visible,
+      .lightbox-close:focus-visible {
+        outline: 2px solid #d86b91;
+        outline-offset: 3px;
+      }
+
+      .music-hint {
+        display: none;
+        color: #a3526e;
+        font-size: 10px;
+      }
+
+      .lightbox {
+        position: fixed;
+        z-index: 50;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 35px;
+        background: #49313dc9;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 300ms ease;
+        backdrop-filter: blur(12px);
+      }
+
+      .lightbox.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .lightbox img {
+        max-width: min(90vw, 920px);
+        max-height: 84vh;
+        border: 12px solid #fff;
+        border-bottom-width: 24px;
+        border-radius: 3px;
+        box-shadow: 0 30px 100px #25141c55;
+        object-fit: contain;
+        transform: scale(0.94);
+        transition: transform 300ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      }
+
+      .lightbox.is-open img {
+        transform: scale(1);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        display: grid;
+        width: 44px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid #ffffffb3;
+        border-radius: 50%;
+        background: #fff;
+        color: #ac5471;
+        cursor: pointer;
+        font-size: 23px;
+      }
+
+      @keyframes float-heart {
+        0%, 100% {
+          transform: translateY(0) rotate(-8deg);
+        }
+        50% {
+          transform: translateY(-13px) rotate(8deg);
+        }
+      }
+
+      @keyframes heart-beat {
+        0%, 100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+
+      @keyframes sparkle {
+        0%, 100% {
+          opacity: 0.35;
+          transform: scale(0.75) rotate(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.15) rotate(20deg);
+        }
+      }
+
+      @keyframes photo-arrive {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes music-wave {
+        from {
+          transform: scaleY(0.45);
+        }
+        to {
+          transform: scaleY(1.5);
+        }
+      }
+
+      @media (max-width: 740px) {
+        .hero {
+          min-height: auto;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+          padding: 125px 24px 84px;
+          text-align: center;
+        }
+
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 29px;
+        }
+
+        .hero-copy {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .hero h1 {
+          font-size: clamp(48px, 11vw, 78px);
+        }
+
+        .hero-subtitle {
+          max-width: 500px;
+        }
+
+        .hero-decoration {
+          justify-content: center;
+        }
+
+        .hero-actions {
+          justify-content: center;
+        }
+
+        .hero-visual {
+          min-height: 395px;
+        }
+
+        .hero-polaroid {
+          width: min(72vw, 340px);
+        }
+
+        .scroll-link {
+          position: static;
+        }
+
+        .memories::after {
+          top: 13px;
+          right: 6%;
+          font-size: 48px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .topbar {
+          padding: 18px 19px;
+        }
+
+        .topnav {
+          gap: 12px;
+          font-size: 8px;
+        }
+
+        .hero {
+          padding-inline: 20px;
+        }
+
+        .hero h1 {
+          font-size: clamp(43px, 11.5vw, 62px);
+        }
+
+        .hero-visual {
+          min-height: 350px;
+        }
+
+        .hero-polaroid {
+          width: min(79vw, 315px);
+        }
+
+        .memory-grid {
+          width: min(100%, 370px);
+        }
+
+        .photo-frame {
+          min-height: 0;
+        }
+
+        .reason-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .music-player {
+          right: 12px;
+          bottom: 12px;
+          min-height: 56px;
+          gap: 9px;
+          padding: 7px 9px;
+        }
+
+        .music-title {
+          max-width: 137px;
+          font-size: 12px;
+        }
+
+        .music-status {
+          max-width: 137px;
+        }
+
+        .music-control {
+          width: 33px;
+        }
+
+        .edit-toggle {
+          bottom: 77px;
+          left: 12px;
+          min-height: 40px;
+          padding: 9px 13px;
+          font-size: 8px;
+        }
+
+        .toast {
+          bottom: 82px;
+          max-width: calc(100vw - 24px);
+          white-space: nowrap;
+        }
+
+        .letter {
+          padding: 38px 26px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-polaroid {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient-decorations" aria-hidden="true">
+      <span class="ambient-orb ambient-orb-one"></span>
+      <span class="ambient-orb ambient-orb-two"></span>
+      <span class="ambient-heart ambient-heart-one">♡</span>
+      <span class="ambient-heart ambient-heart-two">♡</span>
+      <span class="ambient-heart ambient-heart-three">♡</span>
+    </div>
+
+    <section class="opening" id="opening" aria-label="A birthday letter for Manona">
+      <div class="opening-content">
+        <p class="eyebrow">A little something, just for you</p>
+        <h1 class="opening-title">You've Got a Special Letter,<br /><span>Manona! 💌</span></h1>
+        <p class="opening-note">A little surprise for my favorite girl.</p>
+        <button class="envelope-button" id="open-letter" type="button" aria-label="Open your special letter">
+          <span class="envelope-paper" aria-hidden="true"><span>For Manona</span></span>
+          <span class="envelope" aria-hidden="true"><span class="envelope-seal">♥</span></span>
+        </button>
+        <p class="opening-hint">Tap the letter to begin</p>
+      </div>
+    </section>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="For Manona, home">M. ♡</a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#memories">Memories</a>
+        <a href="#story">Our story</a>
+        <a href="#letter">A letter</a>
+      </nav>
+    </header>
+
+    <button class="edit-toggle" id="edit-toggle" type="button" aria-pressed="false">Edit this page</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <aside class="music-player" id="music-player" aria-label="Background music player">
+      <div class="music-main">
+        <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <div class="music-copy">
+          <span class="music-title" lang="ar" dir="auto">أنا ضهرك – Bahaa Sultan</span>
+          <span class="music-status" id="music-status" role="status" aria-live="polite">Tap the envelope to play</span>
+        </div>
+      </div>
+      <div class="music-controls">
+        <button class="music-control" id="music-play" type="button" aria-label="Play music" title="Play music">▶</button>
+        <button class="music-control" id="music-mute" type="button" aria-label="Mute music" aria-pressed="false" title="Mute music">♪</button>
+      </div>
+    </aside>
+
+    <main>
+      <audio id="background-music" preload="none" loop></audio>
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="hero-kicker">Today is all about you</p>
+            <h1>HAPPY BIRTHDAY,<span>MANONA!</span></h1>
+            <p class="hero-subtitle">To my favorite girl, my forever person, and my favorite human.</p>
+            <div class="hero-decoration" aria-hidden="true">♡</div>
+            <div class="hero-actions">
+              <a class="hero-link" href="#memories">Our little memories</a>
+              <a class="scroll-link" href="#memories">Keep the magic going ↓</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <span class="hero-heart hero-heart-one" aria-hidden="true">♡</span>
+            <span class="hero-heart hero-heart-two" aria-hidden="true">♡</span>
+            <span class="hero-sparkle hero-sparkle-one" aria-hidden="true">✧</span>
+            <span class="hero-sparkle hero-sparkle-two" aria-hidden="true">✦</span>
+            <span class="ribbon ribbon-one" aria-hidden="true"></span>
+            <span class="ribbon ribbon-two" aria-hidden="true"></span>
+            <figure class="hero-polaroid" data-photo-card="hero-photo">
+              <div class="hero-photo-stage">
+                <div class="hero-photo-placeholder photo-placeholder" hidden><span>♡</span>Add a favorite photo of us</div>
+                <img
+                  src="/images/star.jpeg"
+                  alt="Manona and me together by the water"
+                  role="button"
+                  tabindex="0"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              </div>
+              <figcaption data-editable="hero-caption">My favorite person, always.</figcaption>
+              <label class="hero-photo-picker">Add your photo<input type="file" accept="image/*" hidden data-photo="hero-photo" /></label>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section memories" id="memories">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Little moments, big love</p>
+            <h2>Me &amp; Manona – <em>A Million Little Memories.</em></h2>
+            <p>Our favorite moments, kept close and always growing.</p>
+          </div>
+          <div class="project-gallery" aria-label="Photo gallery">
+            <p class="gallery-kicker">Our memories, kept close</p>
+            <div class="gallery-viewer">
+              <div class="gallery-stage">
+                <p class="gallery-empty" id="gallery-empty">Your photos will appear here. Add JPG, PNG, or WebP photos to the project’s <strong>images</strong> folder.</p>
+                <img
+                  class="gallery-featured"
+                  id="gallery-featured"
+                  alt=""
+                  role="button"
+                  tabindex="0"
+                  aria-label="Open featured memory"
+                  hidden
+                />
+                <button class="gallery-nav gallery-nav-previous" id="gallery-previous" type="button" aria-label="Previous photo" hidden>‹</button>
+                <button class="gallery-nav gallery-nav-next" id="gallery-next" type="button" aria-label="Next photo" hidden>›</button>
+              </div>
+              <p class="gallery-caption" id="gallery-caption" aria-live="polite"></p>
+            </div>
+            <div class="gallery-controls">
+              <span id="gallery-counter" aria-live="polite">No photos yet</span>
+              <button class="gallery-slideshow" id="gallery-slideshow" type="button" aria-pressed="false" hidden>Start slideshow</button>
+            </div>
+            <div class="gallery-thumbnails" id="gallery-thumbnails" aria-label="Choose a gallery photo"></div>
+          </div>
+          <div class="memory-grid">
+            <article class="memory-card" data-photo-card="memory-one">
+              <div class="photo-frame">
+                <div class="photo-placeholder"><span>♡</span>Add a favorite photo of you two</div>
+                <img alt="A memory photo" role="button" tabindex="0" loading="lazy" decoding="async" hidden />
+              </div>
+              <p class="memory-caption" data-editable="memory-one">The kind of day we wish we could replay.</p>
+              <label class="photo-picker">Choose a photo<input type="file" accept="image/*" hidden data-photo="memory-one" /></label>
+            </article>
+            <article class="memory-card" data-photo-card="memory-two">
+              <div class="photo-frame">
+                <div class="photo-placeholder"><span>✦</span>Save a little piece of your world here</div>
+                <img alt="A memory photo" role="button" tabindex="0" loading="lazy" decoding="async" hidden />
+              </div>
+              <p class="memory-caption" data-editable="memory-two">One more laugh for our collection.</p>
+              <label class="photo-picker">Choose a photo<input type="file" accept="image/*" hidden data-photo="memory-two" /></label>
+            </article>
+            <article class="memory-card" data-photo-card="memory-three">
+              <div class="photo-frame">
+                <div class="photo-placeholder"><span>♡</span>Your next favorite memory goes here</div>
+                <img alt="A memory photo" role="button" tabindex="0" loading="lazy" decoding="async" hidden />
+              </div>
+              <p class="memory-caption" data-editable="memory-three">And a million little moments still to come.</p>
+              <label class="photo-picker">Choose a photo<input type="file" accept="image/*" hidden data-photo="memory-three" /></label>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="story">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">From then to always</p>
+            <h2><em>Our Story, Our Memories, Our Little World.</em></h2>
+            <p>Every chapter is better because you're in it, Manona.</p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <h3 data-editable="story-one-title">The beginning of us</h3>
+              <p data-editable="story-one-copy">Somehow, one hello became a million conversations, and a friendship that feels like home.</p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <h3 data-editable="story-two-title">All the little things</h3>
+              <p data-editable="story-two-copy">The laughs that wouldn't stop, the talks that lasted forever, and showing up for each other through it all.</p>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <h3 data-editable="story-three-title">A whole lifetime ahead</h3>
+              <p data-editable="story-three-copy">More memories, more adventures, more of our little world. I'm so glad I get to do life with you, Manona.</p>
+            </article>
+          </div>
+          <div class="story-photo-grid" aria-label="Photos from our story">
+            <figure class="memory-card story-photo-card">
+              <div class="photo-frame">
+                <img src="/images/imge1.jpeg" alt="Manona and me celebrating together" role="button" tabindex="0" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="memory-caption">Celebrating together</figcaption>
+            </figure>
+            <figure class="memory-card story-photo-card">
+              <div class="photo-frame">
+                <img src="/images/image3.jpeg" alt="Manona and me sharing a close-up selfie" role="button" tabindex="0" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="memory-caption">A favorite little moment</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section reasons" id="reasons">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">And I could keep going</p>
+            <h2><em>1000 Reasons Why Manona Is Special.</em></h2>
+            <p>Here are just a few of the many things I love about you.</p>
+          </div>
+          <div class="reason-grid">
+            <div class="reason" data-editable="reason-one">You make ordinary days feel like the best ones.</div>
+            <div class="reason" data-editable="reason-two">You listen with your whole heart.</div>
+            <div class="reason" data-editable="reason-three">Your laugh is one of my favorite sounds.</div>
+            <div class="reason" data-editable="reason-four">You show up, every single time.</div>
+            <div class="reason" data-editable="reason-five">You make everyone around you feel loved.</div>
+            <div class="reason" data-editable="reason-six">Being your friend is one of my favorite things.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section letter-section" id="letter">
+        <div class="section-inner">
+          <div class="section-heading">
+            <p class="eyebrow">Just between us</p>
+            <h2>A few words, <em>from my heart.</em></h2>
+          </div>
+          <article class="letter">
+            <p class="letter-salutation" data-editable="letter-greeting">Dear Manona,</p>
+            <div class="letter-body">
+              <p data-editable="letter-one">Happy birthday to the person who makes my life brighter just by being in it. I hope today gives back even a little of the love and happiness you give to everyone around you.</p>
+              <p data-editable="letter-two">Thank you for every laugh, every honest conversation, every bit of kindness, and for being exactly who you are. No matter what changes, you'll always have a place beside me.</p>
+              <p data-editable="letter-three">I hope this next year brings you the softest days, the biggest dreams, and so many reasons to smile. You deserve all the beautiful things, Manona.</p>
+            </div>
+            <p class="letter-signoff" data-editable="letter-signoff">With all my love, always ♡</p>
+          </article>
+          <figure class="memory-card letter-photo-card">
+            <div class="photo-frame">
+              <img src="/images/image4.jpeg" alt="Manona and me smiling together in the sunshine" role="button" tabindex="0" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="memory-caption">Smiles in the sunshine</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="final-surprise">
+        <div class="final-content">
+          <p class="eyebrow">Always, no matter what</p>
+          <h2>No matter where life takes us, Manona, you'll always have me.</h2>
+          <div class="final-copy">
+            <p>You are not just my best friend. You are my safe place, my favorite person, and the sister I got to choose.</p>
+            <p>Through every laugh, every tear, every crazy adventure, and every little moment, I'll always be there for you.</p>
+            <p>And whenever you need someone, remember one thing...</p>
+            <p><span class="arabic" lang="ar" dir="rtl">أنا ضهرك يا منونا. ❤️</span></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Made with all my love, for Manona ♡</footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" aria-hidden="true">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo preview">×</button>
+      <button class="lightbox-nav lightbox-nav-previous" id="lightbox-previous" type="button" aria-label="Previous photo" hidden>‹</button>
+      <img id="lightbox-image" alt="" />
+      <button class="lightbox-nav lightbox-nav-next" id="lightbox-next" type="button" aria-label="Next photo" hidden>›</button>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script>
+      const opening = document.getElementById("opening");
+      const openButton = document.getElementById("open-letter");
+      const editButton = document.getElementById("edit-toggle");
+      const toast = document.getElementById("toast");
+      const music = document.getElementById("background-music");
+      const musicPlayer = document.getElementById("music-player");
+      const musicPlayButton = document.getElementById("music-play");
+      const musicMuteButton = document.getElementById("music-mute");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxCloseButton = document.getElementById("lightbox-close");
+      const lightboxPreviousButton = document.getElementById("lightbox-previous");
+      const lightboxNextButton = document.getElementById("lightbox-next");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const musicStatus = document.getElementById("music-status");
+      const galleryFeatured = document.getElementById("gallery-featured");
+      const galleryEmpty = document.getElementById("gallery-empty");
+      const galleryCaption = document.getElementById("gallery-caption");
+      const galleryCounter = document.getElementById("gallery-counter");
+      const galleryPreviousButton = document.getElementById("gallery-previous");
+      const galleryNextButton = document.getElementById("gallery-next");
+      const gallerySlideshowButton = document.getElementById("gallery-slideshow");
+      const galleryThumbnails = document.getElementById("gallery-thumbnails");
+      const editableElements = [...document.querySelectorAll("[data-editable]")];
+      let musicRequested = false;
+      let musicSourceConfigured = false;
+      let musicIsPlaying = false;
+      let musicIsLoading = false;
+      let musicErrorMessage = "";
+      let musicAttempt = 0;
+      let galleryPhotos = [];
+      let galleryIndex = 0;
+      let slideshowTimer;
+      let lightboxPhotos = [];
+      let lightboxIndex = 0;
+      let toastTimer;
+      const fixedSectionPhotoSources = new Set([
+        "/images/star.jpeg",
+        "/images/imge1.jpeg",
+        "/images/image3.jpeg",
+        "/images/image4.jpeg"
+      ]);
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2400);
+      }
+
+      function updateMusicControls() {
+        musicPlayer.classList.toggle("is-playing", musicIsPlaying);
+        musicPlayButton.textContent = musicIsPlaying ? "Ⅱ" : musicIsLoading ? "…" : "▶";
+        const playLabel = musicIsPlaying
+          ? "Pause music"
+          : musicIsLoading
+            ? "Cancel music loading"
+            : "Play music";
+        musicPlayButton.setAttribute("aria-label", playLabel);
+        musicPlayButton.title = playLabel;
+        musicMuteButton.textContent = music.muted ? "×" : "♪";
+        musicMuteButton.setAttribute("aria-label", music.muted ? "Unmute music" : "Mute music");
+        musicMuteButton.setAttribute("aria-pressed", String(music.muted));
+        musicMuteButton.title = music.muted ? "Unmute music" : "Mute music";
+        musicStatus.textContent = musicErrorMessage
+          || (musicIsPlaying ? "Now playing"
+            : musicIsLoading ? "Loading song…"
+              : musicRequested ? "Paused" : "Tap the envelope to play");
+      }
+
+      function getMusicErrorMessage(error) {
+        const mediaErrorCode = music.error && music.error.code;
+        if (error && error.name === "FileProtocolError") {
+          return "This page is opened as a file. Run node server.js and open http://127.0.0.1:8765 for music.";
+        }
+        if (error && error.name === "NotAllowedError") {
+          return "Playback was blocked. Click Play and allow audio in your browser.";
+        }
+        if (mediaErrorCode === 2 || (error && error.name === "NetworkError")) {
+          return "MP3 could not be loaded. Check public/assets/music/ana-dahrek.mp3.";
+        }
+        if (mediaErrorCode === 3) {
+          return "This MP3 could not be decoded. Upload a valid MP3 to public/assets/music/ana-dahrek.mp3.";
+        }
+        if (mediaErrorCode === 4 || (error && error.name === "NotSupportedError")) {
+          return "Song is missing or unsupported. Upload the MP3 to public/assets/music/ana-dahrek.mp3.";
+        }
+        if (error && error.name === "AbortError") {
+          return "Playback was interrupted. Press Play to try again.";
+        }
+        return "Music could not be played. Check public/assets/music/ana-dahrek.mp3 and try again.";
+      }
+
+      function reportMusicError(error) {
+        if (musicErrorMessage) return;
+        musicErrorMessage = getMusicErrorMessage(error);
+        musicIsPlaying = false;
+        musicIsLoading = false;
+        music.pause();
+        updateMusicControls();
+        showToast(musicErrorMessage);
+        console.error("Background music failed.", {
+          error: error,
+          mediaErrorCode: music.error && music.error.code,
+          source: music.currentSrc || music.src
+        });
+      }
+
+      function configureMusicSource() {
+        if (musicSourceConfigured) {
+          if (music.error) music.load();
+          return;
+        }
+        if (location.protocol === "file:") {
+          const error = new Error("Audio assets require an HTTP origin.");
+          error.name = "FileProtocolError";
+          throw error;
+        }
+        music.src = "/assets/music/ana-dahrek.mp3";
+        musicSourceConfigured = true;
+      }
+
+      function playMusic() {
+        musicRequested = true;
+        if (musicIsPlaying || musicIsLoading) return;
+        musicErrorMessage = "";
+        musicIsLoading = true;
+        updateMusicControls();
+
+        try {
+          configureMusicSource();
+          const attempt = ++musicAttempt;
+          music.play().then(() => {
+            if (attempt !== musicAttempt) return;
+            musicIsLoading = false;
+            updateMusicControls();
+          }).catch((error) => {
+            if (attempt === musicAttempt) reportMusicError(error);
+          });
+        } catch (error) {
+          reportMusicError(error);
+        }
+      }
+
+      function pauseMusic() {
+        musicAttempt += 1;
+        musicIsLoading = false;
+        musicIsPlaying = false;
+        musicErrorMessage = "";
+        music.pause();
+        updateMusicControls();
+      }
+
+      let lightboxTrigger;
+
+      function updateLightboxPhoto() {
+        const photo = lightboxPhotos[lightboxIndex];
+        if (!photo) return;
+        lightboxImage.src = photo.src;
+        lightboxImage.alt = photo.caption;
+        lightboxCaption.textContent = photo.caption;
+        const hasMultiplePhotos = lightboxPhotos.length > 1;
+        lightboxPreviousButton.hidden = !hasMultiplePhotos;
+        lightboxNextButton.hidden = !hasMultiplePhotos;
+      }
+
+      function openLightbox(image) {
+        const images = [...document.querySelectorAll(
+          ".photo-frame img:not([hidden]), .hero-photo-stage img:not([hidden])"
+        )];
+        lightboxPhotos = images.map((photo) => ({
+          src: photo.currentSrc || photo.src,
+          caption: photo.alt
+        }));
+        lightboxIndex = Math.max(images.indexOf(image), 0);
+        lightboxTrigger = image;
+        updateLightboxPhoto();
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        lightboxCloseButton.focus();
+      }
+
+      function openGalleryLightbox(index, trigger) {
+        stopGallerySlideshow();
+        lightboxPhotos = galleryPhotos.map((photo) => ({
+          src: photo.src,
+          caption: photo.caption
+        }));
+        lightboxIndex = index;
+        lightboxTrigger = trigger || galleryFeatured;
+        updateLightboxPhoto();
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        lightboxCloseButton.focus();
+      }
+
+      function changeLightboxPhoto(direction) {
+        if (lightboxPhotos.length < 2) return;
+        lightboxIndex = (lightboxIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+        updateLightboxPhoto();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImage.removeAttribute("src");
+        lightboxImage.alt = "";
+        lightboxCaption.textContent = "";
+        lightboxPhotos = [];
+        if (lightboxTrigger) lightboxTrigger.focus();
+        lightboxTrigger = null;
+      }
+
+      function setGalleryPhoto(index) {
+        if (!galleryPhotos.length) return;
+        galleryIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+        const photo = galleryPhotos[galleryIndex];
+        galleryFeatured.classList.remove("is-visible");
+        galleryFeatured.hidden = false;
+        galleryFeatured.alt = photo.caption;
+        galleryFeatured.setAttribute("aria-label", `Open ${photo.caption}`);
+        galleryEmpty.hidden = true;
+        galleryCaption.textContent = photo.caption;
+        galleryCounter.textContent = `${galleryIndex + 1} of ${galleryPhotos.length}`;
+        galleryFeatured.onload = () => galleryFeatured.classList.add("is-visible");
+        galleryFeatured.onerror = () => {
+          galleryFeatured.hidden = true;
+          galleryEmpty.hidden = false;
+          galleryEmpty.textContent = `“${photo.caption}” could not be loaded. Check that the image file is valid.`;
+          console.error("Could not load a birthday gallery image.", photo.src);
+        };
+        galleryFeatured.src = photo.src;
+        renderGalleryThumbnails();
+        if (galleryFeatured.complete && galleryFeatured.naturalWidth > 0) {
+          galleryFeatured.classList.add("is-visible");
+        }
+      }
+
+      function renderGalleryThumbnails() {
+        galleryThumbnails.replaceChildren();
+        galleryPhotos.forEach((photo, index) => {
+          if (index === galleryIndex) return;
+          const button = document.createElement("button");
+          button.className = "gallery-thumb";
+          button.type = "button";
+          button.setAttribute("aria-label", `Open ${photo.caption}`);
+          const image = document.createElement("img");
+          image.src = photo.src;
+          image.alt = photo.caption;
+          image.loading = "lazy";
+          image.addEventListener("error", () => {
+            button.classList.add("is-unavailable");
+            button.setAttribute("aria-label", `${photo.caption} could not be loaded`);
+            console.error("Could not load a birthday gallery thumbnail.", photo.src);
+          });
+          const caption = document.createElement("span");
+          caption.textContent = photo.caption;
+          button.append(image, caption);
+          button.addEventListener("click", () => {
+            if (button.classList.contains("is-unavailable")) return;
+            setGalleryPhoto(index);
+            openGalleryLightbox(index, galleryFeatured);
+          });
+          galleryThumbnails.append(button);
+        });
+      }
+
+      function stopGallerySlideshow() {
+        window.clearInterval(slideshowTimer);
+        slideshowTimer = undefined;
+        gallerySlideshowButton.setAttribute("aria-pressed", "false");
+        gallerySlideshowButton.textContent = "Start slideshow";
+      }
+
+      function toggleGallerySlideshow() {
+        if (slideshowTimer) {
+          stopGallerySlideshow();
+          return;
+        }
+        if (galleryPhotos.length < 2) return;
+        gallerySlideshowButton.setAttribute("aria-pressed", "true");
+        gallerySlideshowButton.textContent = "Pause slideshow";
+        slideshowTimer = window.setInterval(() => setGalleryPhoto(galleryIndex + 1), 5000);
+      }
+
+      function renderGallery() {
+        galleryThumbnails.replaceChildren();
+        if (!galleryPhotos.length) {
+          galleryFeatured.hidden = true;
+          galleryEmpty.hidden = false;
+          galleryCaption.textContent = "";
+          galleryCounter.textContent = "No photos yet";
+          galleryPreviousButton.hidden = true;
+          galleryNextButton.hidden = true;
+          gallerySlideshowButton.hidden = true;
+          return;
+        }
+
+        galleryPreviousButton.hidden = galleryPhotos.length < 2;
+        galleryNextButton.hidden = galleryPhotos.length < 2;
+        gallerySlideshowButton.hidden = galleryPhotos.length < 2;
+        setGalleryPhoto(0);
+      }
+
+      async function loadProjectGallery() {
+        try {
+          const response = await fetch("/api/images", { cache: "no-store" });
+          if (!response.ok) throw new Error(`Image list request returned ${response.status}.`);
+          const photos = await response.json();
+          if (!Array.isArray(photos)) throw new Error("Image list response must be an array.");
+          galleryPhotos = photos.filter((photo) => {
+            if (!photo || typeof photo.src !== "string" || typeof photo.caption !== "string") return false;
+            return !fixedSectionPhotoSources.has(photo.src.toLowerCase());
+          });
+          renderGallery();
+        } catch (error) {
+          galleryEmpty.hidden = false;
+          galleryEmpty.textContent = "The gallery couldn’t load. Start the website with npm run dev and check the images folder.";
+          galleryCounter.textContent = "Gallery unavailable";
+          console.error("Could not load Manona's project photo gallery.", error);
+        }
+      }
+
+      openButton.addEventListener("click", () => {
+        opening.classList.add("is-hidden");
+        playMusic();
+        window.setTimeout(() => document.getElementById("home").focus(), 850);
+      });
+
+      music.addEventListener("playing", () => {
+        musicIsPlaying = true;
+        musicIsLoading = false;
+        musicErrorMessage = "";
+        updateMusicControls();
+      });
+      music.addEventListener("waiting", () => {
+        if (musicRequested) {
+          musicIsPlaying = false;
+          musicIsLoading = true;
+          updateMusicControls();
+        }
+      });
+      music.addEventListener("pause", () => {
+        musicIsPlaying = false;
+        musicIsLoading = false;
+        updateMusicControls();
+      });
+      music.addEventListener("volumechange", updateMusicControls);
+      music.addEventListener("error", () => {
+        if (musicRequested) reportMusicError(music.error || new Error("Audio resource failed to load."));
+      });
+
+      musicPlayButton.addEventListener("click", () => {
+        if (musicIsPlaying || musicIsLoading) pauseMusic();
+        else playMusic();
+      });
+
+      musicMuteButton.addEventListener("click", () => {
+        music.muted = !music.muted;
+      });
+
+      lightboxCloseButton.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      lightboxImage.addEventListener("click", (event) => event.stopPropagation());
+      lightboxPreviousButton.addEventListener("click", () => changeLightboxPhoto(-1));
+      lightboxNextButton.addEventListener("click", () => changeLightboxPhoto(1));
+      galleryPreviousButton.addEventListener("click", () => setGalleryPhoto(galleryIndex - 1));
+      galleryNextButton.addEventListener("click", () => setGalleryPhoto(galleryIndex + 1));
+      gallerySlideshowButton.addEventListener("click", toggleGallerySlideshow);
+      galleryFeatured.addEventListener("click", () => openGalleryLightbox(galleryIndex, galleryFeatured));
+      galleryFeatured.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openGalleryLightbox(galleryIndex, galleryFeatured);
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft") changeLightboxPhoto(-1);
+        if (event.key === "ArrowRight") changeLightboxPhoto(1);
+      });
+      document.querySelectorAll(".photo-frame img, .hero-photo-stage img").forEach((image) => {
+        image.addEventListener("load", () => updatePhotoAspectRatio(image));
+        if (image.complete && image.naturalWidth > 0) updatePhotoAspectRatio(image);
+        image.addEventListener("click", () => openLightbox(image));
+        image.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(image);
+          }
+        });
+      });
+
+      updateMusicControls();
+      loadProjectGallery();
+
+      editableElements.forEach((element) => {
+        const key = `manona-birthday-${element.dataset.editable}`;
+        const savedText = localStorage.getItem(key);
+        if (savedText !== null) element.textContent = savedText;
+
+        element.addEventListener("input", () => {
+          localStorage.setItem(key, element.textContent);
+        });
+      });
+
+      editButton.addEventListener("click", () => {
+        const isEditing = document.body.classList.toggle("edit-mode");
+        editButton.setAttribute("aria-pressed", String(isEditing));
+        editButton.textContent = isEditing ? "Done editing" : "Edit this page";
+        editableElements.forEach((element) => {
+          element.setAttribute("contenteditable", String(isEditing));
+          element.setAttribute("spellcheck", String(isEditing));
+        });
+        showToast(isEditing
+          ? "Click any memory, story, reason, or letter text to personalize it."
+          : "Your words are saved on this device.");
+      });
+
+      function openPhotoDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open("manona-birthday-photos", 1);
+          request.onupgradeneeded = () => {
+            request.result.createObjectStore("photos");
+          };
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      function updatePhotoAspectRatio(image) {
+        const frame = image.closest(".photo-frame, .hero-photo-stage");
+        if (!frame || !image.naturalWidth || !image.naturalHeight) return;
+        frame.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`;
+      }
+
+      async function savePhoto(key, file) {
+        const database = await openPhotoDatabase();
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction("photos", "readwrite");
+          transaction.objectStore("photos").put(file, key);
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          transaction.onerror = () => {
+            database.close();
+            reject(transaction.error);
+          };
+        });
+      }
+
+      async function loadPhoto(key) {
+        const database = await openPhotoDatabase();
+        return new Promise((resolve, reject) => {
+          const request = database.transaction("photos", "readonly").objectStore("photos").get(key);
+          request.onsuccess = () => {
+            database.close();
+            resolve(request.result);
+          };
+          request.onerror = () => {
+            database.close();
+            reject(request.error);
+          };
+        });
+      }
+
+      async function displayPhoto(input, file) {
+        if (!file || !file.type.startsWith("image/")) {
+          showToast("Please choose an image file.");
+          return;
+        }
+        const card = input.closest("[data-photo-card]");
+        const image = card.querySelector("img");
+        const placeholder = card.querySelector(".photo-placeholder, .hero-photo-placeholder");
+        try {
+          await savePhoto(input.dataset.photo, file);
+          image.src = URL.createObjectURL(file);
+          image.hidden = false;
+          placeholder.hidden = true;
+          card.classList.add("has-user-photo");
+          const photoGrid = card.closest(".memory-grid");
+          if (photoGrid) photoGrid.classList.add("has-user-photos");
+          showToast("Your photo is saved on this device.");
+        } catch (error) {
+          showToast("Couldn't save that photo. Please try another image.");
+          console.error("Could not save Manona's birthday photo.", error);
+        }
+      }
+
+      document.querySelectorAll("[data-photo]").forEach((input) => {
+        input.addEventListener("change", () => displayPhoto(input, input.files[0]));
+        loadPhoto(input.dataset.photo).then((file) => {
+          if (!file) return;
+          const photoCard = input.closest("[data-photo-card]");
+          const image = photoCard.querySelector("img");
+          image.src = URL.createObjectURL(file);
+          image.hidden = false;
+          photoCard.querySelector(".photo-placeholder, .hero-photo-placeholder").hidden = true;
+          photoCard.classList.add("has-user-photo");
+          const photoGrid = photoCard.closest(".memory-grid");
+          if (photoGrid) photoGrid.classList.add("has-user-photos");
+        }).catch((error) => {
+          showToast("Saved photos couldn't be loaded in this browser.");
+          console.error("Could not load Manona's birthday photo.", error);
+        });
+      });
+    </script>
+  </body>
+</html>
